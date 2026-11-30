@@ -242,19 +242,18 @@ export default function Portfolio({
             Contact
             <span style={{ marginLeft: '0.6em' }}>★</span>
           </p>
-          {/* 마루부리 이탤릭 — 작성자·방문자 모두 동일하게 보이도록 웹폰트만 사용 */}
+          {/* 마무리 두 줄 — Pretendard Bold, 중앙 정렬 */}
           <h2
             style={{
-              fontFamily: 'MaruBuri, "MaruBuri-Regular", serif',
-              fontStyle: 'italic',
-              fontSize: 'clamp(2.1rem, 6vw, 5.25rem)',
-              fontWeight: 400,
-              lineHeight: 1.2,
-              letterSpacing: '0',
+              fontFamily: 'var(--font-pretendard)',
+              fontSize: 'clamp(1.75rem, 5vw, 4rem)',
+              fontWeight: 700,
+              lineHeight: 1.25,
+              letterSpacing: '-0.02em',
               wordBreak: 'keep-all',
               textAlign: 'center',
               color: 'var(--cream)',
-              marginBottom: '3rem',
+              marginBottom: 'clamp(0.75rem, 1.5vw, 1.25rem)',
             }}
           >
             당신의 팀에 필요한 한 사람
@@ -272,9 +271,12 @@ export default function Portfolio({
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 justifyContent: 'center',
-                gap: '0.5em',
-                fontSize: 'clamp(0.75rem, 1.6vw, 0.875rem)',
-                letterSpacing: '0.02em',
+                gap: '0.35em',
+                fontFamily: 'var(--font-pretendard)',
+                fontWeight: 700,
+                fontSize: 'clamp(1rem, 2.4vw, 1.75rem)',
+                letterSpacing: '-0.01em',
+                wordBreak: 'keep-all',
                 color: 'var(--on-stage-faint, rgba(245,240,230,0.5))',
                 textDecoration: 'none',
                 transition: 'color 200ms',
@@ -289,7 +291,7 @@ export default function Portfolio({
                 <svg
                   viewBox="0 0 100 100"
                   aria-hidden="true"
-                  style={{ width: '1.2em', height: '1.2em', display: 'block' }}
+                  style={{ width: '1em', height: '1em', display: 'block' }}
                 >
                   {Array.from({ length: 10 }).map((_, i) => (
                     <rect
@@ -306,11 +308,8 @@ export default function Portfolio({
                 </svg>
                 <span
                   style={{
-                    fontFamily: 'var(--font-playfair, Georgia, serif)',
-                    fontSize: '1.2em',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     color: 'var(--cream)',
-                    letterSpacing: '-0.01em',
                   }}
                 >
                   Claude Code
