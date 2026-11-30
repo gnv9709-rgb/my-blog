@@ -36,6 +36,8 @@ function getPlatformLabel(url: string): string {
 // English display titles for category headings (typography refs: bold Latin
 // wordmarks with a fill/outline mix). Korean stays in the eyebrow + nav.
 const CATEGORY_EN: Record<string, string> = {
+  'Sports': 'SPORTS',
+  'Vlog': 'VLOG',
   '인터뷰 촬영': 'INTERVIEW',
   '예능': 'ENTERTAINMENT',
   'AI': 'AI FILM',
@@ -212,7 +214,7 @@ function DetailPanel({ video }: { video: Video }) {
         )}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-          {video.details?.map((d) => {
+          {video.details?.filter((d) => d.value.trim()).map((d) => {
             const isTools = d.label.includes('툴');
             return (
               <div key={d.label}>
@@ -347,32 +349,87 @@ export default function CategorySection({ category, videos, index }: CategorySec
       {/* Violet separator */}
       <div style={{ height: '2px', background: 'linear-gradient(90deg, var(--accent) 0%, transparent 100%)', margin: '0 clamp(1.5rem, 4vw, 4rem)', opacity: 0.85 }} />
 
-      {/* Gallery — uniform cards, click to expand inline. Flex so few-item rows can center. */}
+      {/* Gallery — landscape and vertical videos get their own rows so a row never
+          mixes 16:9 and 9:16 cards (which left tall gaps under landscape cards). */}
       <div
         style={{
           display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: 'clamp(1rem, 2vw, 1.75rem)',
+          flexDirection: 'column',
+          gap: 'clamp(2rem, 4vw, 3.5rem)',
           padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 4vw, 4rem) var(--space-section)',
-          alignItems: 'flex-start',
         }}
       >
-        {videos.map((video, vi) => {
-          const isOpen = openId === video.id;
-          const thumb = thumbSrc(video);
-          const platform = video.youtubeId == null && video.externalUrl ? getPlatformLabel(video.externalUrl) : null;
-          return (
-            <div key={video.id} style={{ display: 'contents' }}>
+        {groupByOrientation(videos).map((group) => (
+          <div key={group.key} style={galleryRowStyle}>
+            {group.videos.map((video, vi) => (
+              <VideoCard
+                key={video.id}
+                video={video}
+                revealIndex={vi}
+                width={group.cardWidth}
+                isOpen={openId === video.id}
+                onToggle={() => setOpenId(openId === video.id ? null : video.id)}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const galleryRowStyle: React.CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  gap: 'clamp(1rem, 2vw, 1.75rem)',
+  alignItems: 'flex-start',
+};
+
+const CARD_WIDTH = 'min(100%, 300px)';
+/** Landscape cards are enlarged only when a section also has vertical videos. */
+const CARD_WIDTH_WIDE = 'min(100%, 460px)';
+
+interface VideoGroup {
+  key: 'landscape' | 'vertical';
+  videos: Video[];
+  cardWidth: string;
+}
+
+/** Landscape row first, vertical row second; empty groups are dropped. */
+function groupByOrientation(videos: Video[]): VideoGroup[] {
+  const landscape = videos.filter((v) => !v.vertical);
+  const vertical = videos.filter((v) => v.vertical);
+  const isMixed = landscape.length > 0 && vertical.length > 0;
+  const groups: VideoGroup[] = [
+    { key: 'landscape', videos: landscape, cardWidth: isMixed ? CARD_WIDTH_WIDE : CARD_WIDTH },
+    { key: 'vertical', videos: vertical, cardWidth: CARD_WIDTH },
+  ];
+  return groups.filter((g) => g.videos.length > 0);
+}
+
+interface VideoCardProps {
+  video: Video;
+  revealIndex: number;
+  width: string;
+  isOpen: boolean;
+  onToggle: () => void;
+}
+
+function VideoCard({ video, revealIndex: vi, width, isOpen, onToggle }: VideoCardProps) {
+  const thumb = thumbSrc(video);
+  const platform = video.youtubeId == null && video.externalUrl ? getPlatformLabel(video.externalUrl) : null;
+  return (
+            <div style={{ display: 'contents' }}>
               <button
                 type="button"
-                onClick={() => setOpenId(isOpen ? null : video.id)}
+                onClick={onToggle}
                 aria-expanded={isOpen}
                 className="group"
                 data-reveal
                 style={{
                   display: 'block',
-                  width: 'min(100%, 300px)',
+                  width,
                   flexShrink: 0,
                   textAlign: 'left',
                   background: 'none',
@@ -453,9 +510,5 @@ export default function CategorySection({ category, videos, index }: CategorySec
 
               {isOpen && <DetailPanel video={video} />}
             </div>
-          );
-        })}
-      </div>
-    </section>
   );
 }
