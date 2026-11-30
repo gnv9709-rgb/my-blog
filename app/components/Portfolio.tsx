@@ -246,7 +246,7 @@ export default function Portfolio({
           <h2
             style={{
               fontFamily: 'var(--font-pretendard)',
-              fontSize: 'clamp(1.75rem, 5vw, 4rem)',
+              fontSize: 'clamp(1.6rem, 4vw, 4.5rem)',
               fontWeight: 700,
               lineHeight: 1.25,
               letterSpacing: '-0.02em',
@@ -274,7 +274,7 @@ export default function Portfolio({
                 gap: '0.35em',
                 fontFamily: 'var(--font-pretendard)',
                 fontWeight: 700,
-                fontSize: 'clamp(1rem, 2.4vw, 1.75rem)',
+                fontSize: 'clamp(0.875rem, 2.05vw, 2.3rem)',
                 letterSpacing: '-0.01em',
                 wordBreak: 'keep-all',
                 color: 'var(--on-stage-faint, rgba(245,240,230,0.5))',
