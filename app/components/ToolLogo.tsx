@@ -181,6 +181,18 @@ const TOOLS: Record<string, ToolSpec> = {
     fit: 'contain',
     scale: 1.06,
   },
+  '아트리스트': {
+    // Artlist brand mark: the triangular "A" from the wordmark, brand yellow on near-black.
+    bg: '#181818',
+    fg: '#ffd51e',
+    icon: () => (
+      <path
+        fillRule="evenodd"
+        fill="#ffd51e"
+        d="M50 20 L84 78 L16 78 Z M50 45 L38.5 66 L61.5 66 Z"
+      />
+    ),
+  },
   '아이폰 15pro': {
     bg: '#1d1d1f',
     fg: '#f5f5f7',
@@ -208,6 +220,7 @@ const NAME_KO: Record<string, string> = {
   '캡컷': 'CapCut',
   '아이폰 15pro': 'iPhone 15 Pro',
   '타입캐스트': 'Typecast',
+  '아트리스트': 'Artlist',
 };
 
 interface ToolLogoProps {

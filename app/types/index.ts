@@ -1,6 +1,8 @@
 export type Category =
   | 'ALL'
+  | 'Sports'
   | '인터뷰 촬영'
+  | 'Vlog'
   | '스케치 코미디'
   | '라이브 방송'
   | '숏폼'

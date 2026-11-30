@@ -3,7 +3,9 @@ import type { Video, Category } from '../types';
 
 export const CATEGORIES: Category[] = [
   'ALL',
+  'Sports',
   '인터뷰 촬영',
+  'Vlog',
   '예능',
   'AI',
   '스케치 코미디',
@@ -14,6 +16,52 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const videos: Video[] = [
+  // ── Sports ────────────────────────────────────────────────────
+  {
+    id: '22',
+    youtubeId: 'dl61ar2oyz0',
+    title: '최대심박 204bpm… 하이록스 대회 1등 했습니다',
+    client: '힙으뜸',
+    category: 'Sports',
+    year: 2026,
+    details: [
+      { label: '기여도', value: '기획 100%, 촬영 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 아트리스트' },
+    ],
+    equipment: {
+      카메라: ['SONY PXW-Z90 (핸디캠)', 'DJI Osmo Pocket 4', 'iPhone 15 Pro'],
+      마이크: ['녹음기'],
+    },
+  },
+  {
+    id: '23',
+    youtubeId: 'HR2RSizqAj4',
+    title: '심으뜸×홍범석, 하이록스 풀 시뮬레이션 기록은?',
+    client: '힙으뜸',
+    category: 'Sports',
+    year: 2026,
+    details: [
+      { label: '기여도', value: '기획 100%, 촬영 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 아트리스트' },
+    ],
+    equipment: {
+      카메라: ['SONY PXW-Z90 (핸디캠)', 'DJI Osmo Pocket 4', 'iPhone 15 Pro'],
+      마이크: ['녹음기'],
+    },
+  },
+  {
+    id: '24',
+    youtubeId: 'vdhbKMsOz20',
+    title: '10K 페이스메이커 하고 왔습니다',
+    client: '힙으뜸',
+    category: 'Sports',
+    year: 2026,
+    details: [
+      { label: '기여도', value: '편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 아트리스트' },
+    ],
+  },
+
   // ── 인터뷰 촬영 ───────────────────────────────────────────────
   {
     id: '1',
@@ -87,6 +135,20 @@ export const videos: Video[] = [
       마이크: ['SONY UWP-D21'],
       기타: ['17인치 프롬프터 KSH17'],
     },
+  },
+
+  // ── Vlog ──────────────────────────────────────────────────────
+  {
+    id: '25',
+    youtubeId: '3I2dA5boK5M',
+    title: '풀코스 후 심으뜸이 꼭 하는 회복 루틴',
+    client: '힙으뜸',
+    category: 'Vlog',
+    year: 2026,
+    details: [
+      { label: '기여도', value: '편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 아트리스트' },
+    ],
   },
 
   // ── 스케치 코미디 ─────────────────────────────────────────────
@@ -304,17 +366,47 @@ export const videos: Video[] = [
 
   // ── AI ────────────────────────────────────────────────────────
   {
-    id: '10',
-    externalUrl: 'https://www.instagram.com/reel/DV7cmt2jzA3/',
-    videoFile: '/videos/10.mp4',
-    thumbnail: '/thumbnails/10-v2.jpg',
-    title: '색소의 종결자, 색소 치료 레이저 크롬레이저(CHROME LASER)',
-    client: '메디우스',
+    id: '26',
+    externalUrl: 'https://www.instagram.com/reel/DeodS00RLFc/',
+    videoFile: '/videos/26.mp4',
+    thumbnail: '/thumbnails/26.jpg',
+    title: 'A2O lite_neon 챌린지',
+    client: '심으뜸',
     category: 'AI',
     year: 2026,
     details: [
       { label: '기여도', value: '기획 100%, 편집 100%' },
-      { label: '사용 툴', value: '힉스필드 나노바나나, 클링' },
+      { label: '사용 툴', value: '힉스필드' },
+    ],
+  },
+  {
+    id: '27',
+    externalUrl: 'https://www.instagram.com/reel/DgJKWeIPmKJ/',
+    videoFile: '/videos/27.mp4',
+    thumbnail: '/thumbnails/27.jpg',
+    title: '라잇나우 대표님',
+    client: '심으뜸',
+    category: 'AI',
+    year: 2026,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '기획 100%, 편집 100%' },
+      { label: '사용 툴', value: '힉스필드' },
+    ],
+  },
+  {
+    id: '12',
+    externalUrl: 'https://www.instagram.com/reel/DX3XtBzz38z/',
+    videoFile: '/videos/12.mp4',
+    thumbnail: '/thumbnails/12-v2.jpg',
+    title: '자취 5년 차도 모르는 꿀팁 5가지',
+    client: '개인 채널',
+    category: 'AI',
+    year: 2026,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '기획 100%, 편집 100%' },
+      { label: '사용 툴', value: '힉스필드, 프리미어 프로, 타입캐스트' },
     ],
   },
   {
@@ -333,18 +425,17 @@ export const videos: Video[] = [
     ],
   },
   {
-    id: '12',
-    externalUrl: 'https://www.instagram.com/reel/DX3XtBzz38z/',
-    videoFile: '/videos/12.mp4',
-    thumbnail: '/thumbnails/12-v2.jpg',
-    title: '자취 5년 차도 모르는 꿀팁 5가지',
-    client: '개인 채널',
+    id: '10',
+    externalUrl: 'https://www.instagram.com/reel/DV7cmt2jzA3/',
+    videoFile: '/videos/10.mp4',
+    thumbnail: '/thumbnails/10-v2.jpg',
+    title: '색소의 종결자, 색소 치료 레이저 크롬레이저(CHROME LASER)',
+    client: '메디우스',
     category: 'AI',
     year: 2026,
-    vertical: true,
     details: [
       { label: '기여도', value: '기획 100%, 편집 100%' },
-      { label: '사용 툴', value: '힉스필드, 프리미어 프로, 타입캐스트' },
+      { label: '사용 툴', value: '힉스필드 나노바나나, 클링' },
     ],
   },
 ];

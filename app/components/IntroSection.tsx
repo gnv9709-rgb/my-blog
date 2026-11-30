@@ -16,7 +16,7 @@ interface IntroSectionProps {
 
 // Software tools shown as brand logos, in the requested row order
 // (4 per row: Pr–Ae–Ps–CapCut / Higgsfield–NanoBanana–Midjourney–Kling
-//  / ChatGPT–Gemini–Claude–Typecast / Antigravity); techniques listed as text.
+//  / ChatGPT–Gemini–Claude–Typecast / Antigravity–Artlist); techniques listed as text.
 const toolGroups = [
   {
     label: 'Tools',
@@ -34,6 +34,7 @@ const toolGroups = [
       '클로드',
       '타입캐스트',
       '안티그래비티',
+      '아트리스트',
     ],
   },
 ];

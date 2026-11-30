@@ -420,95 +420,95 @@ function VideoCard({ video, revealIndex: vi, width, isOpen, onToggle }: VideoCar
   const thumb = thumbSrc(video);
   const platform = video.youtubeId == null && video.externalUrl ? getPlatformLabel(video.externalUrl) : null;
   return (
-            <div style={{ display: 'contents' }}>
-              <button
-                type="button"
-                onClick={onToggle}
-                aria-expanded={isOpen}
-                className="group"
-                data-reveal
-                style={{
-                  display: 'block',
-                  width,
-                  flexShrink: 0,
-                  textAlign: 'left',
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  '--reveal-delay': `${(vi % 4) * 90}ms`,
-                } as React.CSSProperties}
+    <div style={{ display: 'contents' }}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="group"
+        data-reveal
+        style={{
+          display: 'block',
+          width,
+          flexShrink: 0,
+          textAlign: 'left',
+          background: 'none',
+          border: 'none',
+          padding: 0,
+          cursor: 'pointer',
+          '--reveal-delay': `${(vi % 4) * 90}ms`,
+        } as React.CSSProperties}
+      >
+        {/* Thumbnail (uniform) — pointer-tracking 3D tilt */}
+        <TiltCard max={9} pop={16}>
+        <div
+          className="relative overflow-hidden slider-card"
+          style={{
+            borderRadius: '10px',
+            border: isOpen ? '2px solid var(--accent)' : '1px solid var(--border)',
+            background: 'var(--surface-hover)',
+          }}
+        >
+          <div className="relative w-full" style={{ paddingBottom: video.vertical ? '177.78%' : '56.25%' }}>
+            {thumb ? (
+              <SafeThumb
+                src={thumb}
+                alt={video.title}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+              />
+            ) : (
+              <div className="absolute inset-0" style={{ background: 'var(--surface-hover)' }} />
+            )}
+            <div
+              className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
+              style={{ background: 'rgba(8,6,12,0.5)', opacity: isOpen ? 1 : 0 }}
+            >
+              <span
+                className="flex items-center justify-center w-11 h-11 rounded-full"
+                style={{ background: 'var(--accent)', color: '#fff' }}
               >
-                {/* Thumbnail (uniform) — pointer-tracking 3D tilt */}
-                <TiltCard max={9} pop={16}>
-                <div
-                  className="relative overflow-hidden slider-card"
-                  style={{
-                    borderRadius: '10px',
-                    border: isOpen ? '2px solid var(--accent)' : '1px solid var(--border)',
-                    background: 'var(--surface-hover)',
-                  }}
-                >
-                  <div className="relative w-full" style={{ paddingBottom: video.vertical ? '177.78%' : '56.25%' }}>
-                    {thumb ? (
-                      <SafeThumb
-                        src={thumb}
-                        alt={video.title}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                      />
-                    ) : (
-                      <div className="absolute inset-0" style={{ background: 'var(--surface-hover)' }} />
-                    )}
-                    <div
-                      className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
-                      style={{ background: 'rgba(8,6,12,0.5)', opacity: isOpen ? 1 : 0 }}
-                    >
-                      <span
-                        className="flex items-center justify-center w-11 h-11 rounded-full"
-                        style={{ background: 'var(--accent)', color: '#fff' }}
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" style={{ transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 250ms' }}>
-                          <path d="M11 5h2v14h-2z M5 11h14v2H5z" />
-                        </svg>
-                      </span>
-                    </div>
-                    {platform && (
-                      <span
-                        className="absolute top-2.5 right-2.5 text-[9px] tracking-widest uppercase px-2 py-1"
-                        style={{ background: 'rgba(19,16,22,0.78)', color: 'var(--cream)', borderRadius: '3px', backdropFilter: 'blur(6px)' }}
-                      >
-                        {platform}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                </TiltCard>
-
-                {/* Title (real YouTube title) */}
-                <div className="mt-2.5">
-                  <div className="min-w-0">
-                    <h3
-                      className="text-sm font-medium leading-snug transition-colors duration-200 group-hover:text-[var(--accent-bright)]"
-                      style={{
-                        color: isOpen ? 'var(--accent-bright)' : 'var(--foreground)',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {video.title}
-                    </h3>
-                    {video.client && (
-                      <p className="text-xs mt-1 tracking-wide truncate" style={{ color: 'var(--muted)' }}>
-                        {video.client}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </button>
-
-              {isOpen && <DetailPanel video={video} />}
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" style={{ transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 250ms' }}>
+                  <path d="M11 5h2v14h-2z M5 11h14v2H5z" />
+                </svg>
+              </span>
             </div>
+            {platform && (
+              <span
+                className="absolute top-2.5 right-2.5 text-[9px] tracking-widest uppercase px-2 py-1"
+                style={{ background: 'rgba(19,16,22,0.78)', color: 'var(--cream)', borderRadius: '3px', backdropFilter: 'blur(6px)' }}
+              >
+                {platform}
+              </span>
+            )}
+          </div>
+        </div>
+        </TiltCard>
+
+        {/* Title (real YouTube title) */}
+        <div className="mt-2.5">
+          <div className="min-w-0">
+            <h3
+              className="text-sm font-medium leading-snug transition-colors duration-200 group-hover:text-[var(--accent-bright)]"
+              style={{
+                color: isOpen ? 'var(--accent-bright)' : 'var(--foreground)',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
+              {video.title}
+            </h3>
+            {video.client && (
+              <p className="text-xs mt-1 tracking-wide truncate" style={{ color: 'var(--muted)' }}>
+                {video.client}
+              </p>
+            )}
+          </div>
+        </div>
+      </button>
+
+      {isOpen && <DetailPanel video={video} />}
+    </div>
   );
 }

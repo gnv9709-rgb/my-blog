@@ -234,7 +234,7 @@ export default function WorkDetail({ video, prev, next }: WorkDetailProps) {
           }}
         >
           {/* details: 기여도 as text, 사용 툴 as chips */}
-          {video.details?.map((d) => {
+          {video.details?.filter((d) => d.value.trim()).map((d) => {
             const isTools = d.label.includes('툴');
             return (
               <div key={d.label}>
