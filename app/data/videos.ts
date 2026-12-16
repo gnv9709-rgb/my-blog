@@ -5,6 +5,7 @@ export const CATEGORIES: Category[] = [
   'ALL',
   'Sports',
   '인터뷰 촬영',
+  '메디컬 숏폼',
   'Vlog',
   '예능',
   'AI',
@@ -72,7 +73,7 @@ export const videos: Video[] = [
     year: 2025,
     featured: true,
     details: [
-      { label: '기여도', value: '기획 50%, 촬영 100%, 편집 100%' },
+      { label: '기여도', value: '기획 50%, 촬영 100%, 편집 100%, 썸네일 제작 100%' },
       { label: '사용 툴', value: '프리미어 프로, 힉스필드, 포토샵' },
     ],
     equipment: {
@@ -90,7 +91,7 @@ export const videos: Video[] = [
     category: '인터뷰 촬영',
     year: 2025,
     details: [
-      { label: '기여도', value: '기획 100%, 촬영 100%, 편집 100%' },
+      { label: '기여도', value: '기획 100%, 촬영 100%, 편집 100%, 썸네일 제작 100%' },
       { label: '사용 툴', value: '프리미어 프로, 포토샵' },
     ],
     equipment: {
@@ -107,7 +108,7 @@ export const videos: Video[] = [
     category: '인터뷰 촬영',
     year: 2025,
     details: [
-      { label: '기여도', value: '촬영 50%, 편집 100%' },
+      { label: '기여도', value: '촬영 50%, 편집 100%, 썸네일 제작 100%' },
       { label: '사용 툴', value: '프리미어 프로, 포토샵' },
     ],
     equipment: {
@@ -125,13 +126,86 @@ export const videos: Video[] = [
     category: '인터뷰 촬영',
     year: 2025,
     details: [
-      { label: '기여도', value: '기획 100%, 촬영 50%, 편집 100%' },
+      { label: '기여도', value: '기획 100%, 촬영 50%, 편집 100%, 썸네일 제작 100%' },
       { label: '사용 툴', value: '프리미어 프로, 포토샵, chat GPT' },
     ],
     equipment: {
       카메라: ['SONY A7S III ×2'],
       렌즈: ['FE 24-70mm F2.8 GM II ×2'],
       조명: ['Nanlite Alien 150C ×2'],
+      마이크: ['SONY UWP-D21'],
+      기타: ['17인치 프롬프터 KSH17'],
+    },
+  },
+
+  {
+    id: '32',
+    youtubeId: 'LuB6EP68YsI',
+    title: '실펌엑스, 왜 효과가 다를까? 피부 결과를 극대화하는 비밀 공개!',
+    client: '클림의원 최호연 원장 | 클림 Kleam',
+    category: '인터뷰 촬영',
+    year: 2025,
+    details: [
+      { label: '기여도', value: '편집 100%, 썸네일 제작 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 포토샵' },
+    ],
+  },
+
+  // ── 메디컬 숏폼 ───────────────────────────────────────────────
+  {
+    id: '28',
+    youtubeId: 'uY3a3ZAz118',
+    title: '내시경이마거상술 VLOG(브이로그)',
+    client: '닥터훈트',
+    category: '메디컬 숏폼',
+    year: 2026,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로' },
+    ],
+  },
+  {
+    id: '29',
+    youtubeId: '7KPG-AVxb4c',
+    title: '쌍꺼풀 크기는 어떻게 정해질까?',
+    client: '닥터훈트',
+    category: '메디컬 숏폼',
+    year: 2025,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로' },
+    ],
+  },
+  {
+    id: '30',
+    youtubeId: '33rBqGbmQ4s',
+    title: '모공/잔주름/건조함 모두 잡은 HOT한 시술!',
+    client: '닥터 시보경',
+    category: '메디컬 숏폼',
+    year: 2025,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '기획 50%, 편집 100%' },
+    ],
+  },
+  {
+    id: '31',
+    youtubeId: 'MSeoakbnp9U',
+    title: '여드름 흉터 3대장? 제대로 덤벼야 해치울 수 있다',
+    client: '피부멜로디 | 피부고민해결',
+    category: '메디컬 숏폼',
+    year: 2026,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '기획 50%, 촬영 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로' },
+    ],
+    equipment: {
+      카메라: ['SONY A7S III'],
+      렌즈: ['FE 24-70mm F2.8 GM II'],
+      조명: ['Nanlite Alien 150C'],
       마이크: ['SONY UWP-D21'],
       기타: ['17인치 프롬프터 KSH17'],
     },

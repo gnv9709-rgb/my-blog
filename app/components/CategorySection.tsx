@@ -39,6 +39,7 @@ const CATEGORY_EN: Record<string, string> = {
   'Sports': 'SPORTS',
   'Vlog': 'VLOG',
   '인터뷰 촬영': 'INTERVIEW',
+  '메디컬 숏폼': 'MEDICAL SHORT-FORM',
   '예능': 'ENTERTAINMENT',
   'AI': 'AI FILM',
   '스케치 코미디': 'SKETCH COMEDY',
