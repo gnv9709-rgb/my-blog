@@ -365,18 +365,6 @@ export const videos: Video[] = [
 
   // ── 모션그래픽 ────────────────────────────────────────────────
   {
-    id: '7',
-    youtubeId: '4eWhDzDpMB8',
-    title: '포트폴리오_법무법인 아리율 홈피영상',
-    client: '법무법인 아리율',
-    category: '모션그래픽',
-    year: 2025,
-    details: [
-      { label: '기여도', value: '기획 100%, 편집 100%' },
-      { label: '사용 툴', value: '애프터 이펙트' },
-    ],
-  },
-  {
     id: '8',
     youtubeId: 'gfZj0M25BFg',
     title: '넓어진 모공, 얼룩덜룩한 여드름 흉터 개선할 수 있을까?',
@@ -398,6 +386,18 @@ export const videos: Video[] = [
     details: [
       { label: '기여도', value: '기획 50% (소스 제작), 편집 100%' },
       { label: '사용 툴', value: '프리미어 프로, 포토샵' },
+    ],
+  },
+  {
+    id: '33',
+    youtubeId: 'IyS2d9Gw6SQ',
+    title: '일요일 진료 의정부역 보스톤치과',
+    client: '의정부 보스톤치과의원',
+    category: '모션그래픽',
+    year: 2025,
+    details: [
+      { label: '기여도', value: '기획 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로' },
     ],
   },
 
