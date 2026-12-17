@@ -10,7 +10,7 @@ export const CATEGORIES: Category[] = [
   '예능',
   'AI',
   '스케치 코미디',
-  '숏폼',
+  '바이럴 숏폼',
   '현장 스케치',
   '모션그래픽',
   '라이브 방송',
@@ -188,6 +188,7 @@ export const videos: Video[] = [
     vertical: true,
     details: [
       { label: '기여도', value: '기획 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로' },
     ],
   },
   {
@@ -209,6 +210,21 @@ export const videos: Video[] = [
       마이크: ['SONY UWP-D21'],
       기타: ['17인치 프롬프터 KSH17'],
     },
+  },
+  {
+    id: '19',
+    externalUrl: 'https://www.instagram.com/reel/DaCvuq4vbi_/',
+    videoFile: '/videos/19.mp4',
+    thumbnail: '/thumbnails/19.jpg',
+    title: '직원 퇴근 후, 원장님의 은밀한 비밀?',
+    client: '진주 미피부과성형외과',
+    category: '메디컬 숏폼',
+    year: 2026,
+    vertical: true,
+    details: [
+      { label: '기여도', value: '기획 50%, 편집 100%' },
+      { label: '사용 툴', value: '프리미어 프로, 포토샵, 캡컷' },
+    ],
   },
 
   // ── Vlog ──────────────────────────────────────────────────────
@@ -302,42 +318,9 @@ export const videos: Video[] = [
     ],
   },
 
-  // ── 숏폼 ──────────────────────────────────────────────────────
+  // ── 바이럴 숏폼 ──────────────────────────────────────────────────
   // 외부 링크 영상: thumbnail 필드에 '/thumbnails/파일명.jpg' 경로를 추가하면 썸네일이 표시됩니다.
   // 스크린샷을 public/thumbnails/ 폴더에 저장하세요.
-  {
-    id: '5',
-    externalUrl: 'https://www.instagram.com/reel/DJGn0eeyNcP/',
-    videoFile: '/videos/5.mp4',
-    thumbnail: '/thumbnails/5.jpg',
-    title: '최고의 남편ㅋㅋ',
-    client: '개그맨 박성호',
-    category: '숏폼',
-    year: 2025,
-    vertical: true,
-    details: [
-      { label: '기여도', value: '개그맨 박성호 개그 채널 관리, 촬영 50%, 편집 100%' },
-      { label: '사용 툴', value: '프리미어 프로' },
-    ],
-    equipment: {
-      카메라: ['DJI Osmo Pocket 3 크리에이터 콤보'],
-    },
-  },
-  {
-    id: '19',
-    externalUrl: 'https://www.instagram.com/reel/DaCvuq4vbi_/',
-    videoFile: '/videos/19.mp4',
-    thumbnail: '/thumbnails/19.jpg',
-    title: '직원 퇴근 후, 원장님의 은밀한 비밀?',
-    client: '진주 미피부과성형외과',
-    category: '숏폼',
-    year: 2026,
-    vertical: true,
-    details: [
-      { label: '기여도', value: '기획 50%, 편집 100%' },
-      { label: '사용 툴', value: '프리미어 프로, 포토샵, 캡컷' },
-    ],
-  },
   {
     id: '20',
     externalUrl: 'https://www.instagram.com/reel/DREjAQPgcZW/',
@@ -345,7 +328,7 @@ export const videos: Video[] = [
     thumbnail: '/thumbnails/20.jpg',
     title: '이거 찾으려고 세 군데 돌아다녔어요 진짜ㅋㅋ',
     client: '로로멜로',
-    category: '숏폼',
+    category: '바이럴 숏폼',
     year: 2025,
     vertical: true,
     details: [

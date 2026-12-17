@@ -6,6 +6,7 @@ import type { Video } from '../types';
 import { thumbSrc } from '../lib/thumb';
 import ToolLogo from './ToolLogo';
 import TiltCard from './three-d/TiltCard';
+import ScrollRow from './ScrollRow';
 
 // Map the Korean tool names used in video data → ToolLogo brand keys.
 const TOOL_ALIAS: Record<string, string> = {
@@ -43,7 +44,7 @@ const CATEGORY_EN: Record<string, string> = {
   '예능': 'ENTERTAINMENT',
   'AI': 'AI FILM',
   '스케치 코미디': 'SKETCH COMEDY',
-  '숏폼': 'SHORT-FORM',
+  '바이럴 숏폼': 'VIRAL SHORT-FORM',
   '현장 스케치': 'ON-SITE SKETCH',
   '모션그래픽': 'MOTION GRAPHICS',
   '라이브 방송': 'SOOP LIVE BROADCAST',
@@ -360,20 +361,38 @@ export default function CategorySection({ category, videos, index }: CategorySec
           padding: 'clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 4vw, 4rem) var(--space-section)',
         }}
       >
-        {groupByOrientation(videos).map((group) => (
-          <div key={group.key} style={galleryRowStyle}>
-            {group.videos.map((video, vi) => (
-              <VideoCard
-                key={video.id}
-                video={video}
-                revealIndex={vi}
-                width={group.cardWidth}
-                isOpen={openId === video.id}
-                onToggle={() => setOpenId(openId === video.id ? null : video.id)}
-              />
-            ))}
-          </div>
-        ))}
+        {groupByOrientation(videos).map((group) => {
+          const isScroll = group.videos.length > SCROLL_THRESHOLD;
+          const cards = group.videos.map((video, vi) => (
+            <VideoCard
+              key={video.id}
+              video={video}
+              revealIndex={vi}
+              width={isScroll ? group.scrollCardWidth : group.cardWidth}
+              inlinePanel={!isScroll}
+              isOpen={openId === video.id}
+              onToggle={() => setOpenId(openId === video.id ? null : video.id)}
+            />
+          ));
+          if (!isScroll) {
+            return (
+              <div key={group.key} style={galleryRowStyle}>
+                {cards}
+              </div>
+            );
+          }
+          // Scroll rows can't host the full-width inline panel inside the
+          // track, so the open card's details render directly beneath it.
+          const openVideo = group.videos.find((v) => v.id === openId);
+          return (
+            <div key={group.key}>
+              <ScrollRow label={`${CATEGORY_LABEL[category] ?? category} 영상 목록`} count={group.videos.length}>
+                {cards}
+              </ScrollRow>
+              {openVideo && <DetailPanel video={openVideo} />}
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -388,23 +407,33 @@ const galleryRowStyle: React.CSSProperties = {
 };
 
 const CARD_WIDTH = 'min(100%, 300px)';
-/** Landscape cards are enlarged only when a section also has vertical videos. */
-const CARD_WIDTH_WIDE = 'min(100%, 460px)';
+/** Rows with more cards than this become a horizontal scroll track. */
+const SCROLL_THRESHOLD = 4;
+/** In a scroll track, cards leave a sliver of the next card visible on mobile. */
+const SCROLL_CARD_WIDTH = 'min(72vw, 300px)';
+/** Vertical (9:16) cards run 30% narrower so shorts don't tower over 16:9 work. */
+const VERTICAL_CARD_WIDTH = 'min(100%, 210px)';
+const VERTICAL_SCROLL_CARD_WIDTH = 'min(50vw, 210px)';
 
 interface VideoGroup {
   key: 'landscape' | 'vertical';
   videos: Video[];
   cardWidth: string;
+  scrollCardWidth: string;
 }
 
 /** Landscape row first, vertical row second; empty groups are dropped. */
 function groupByOrientation(videos: Video[]): VideoGroup[] {
   const landscape = videos.filter((v) => !v.vertical);
   const vertical = videos.filter((v) => v.vertical);
-  const isMixed = landscape.length > 0 && vertical.length > 0;
   const groups: VideoGroup[] = [
-    { key: 'landscape', videos: landscape, cardWidth: isMixed ? CARD_WIDTH_WIDE : CARD_WIDTH },
-    { key: 'vertical', videos: vertical, cardWidth: CARD_WIDTH },
+    { key: 'landscape', videos: landscape, cardWidth: CARD_WIDTH, scrollCardWidth: SCROLL_CARD_WIDTH },
+    {
+      key: 'vertical',
+      videos: vertical,
+      cardWidth: VERTICAL_CARD_WIDTH,
+      scrollCardWidth: VERTICAL_SCROLL_CARD_WIDTH,
+    },
   ];
   return groups.filter((g) => g.videos.length > 0);
 }
@@ -413,11 +442,13 @@ interface VideoCardProps {
   video: Video;
   revealIndex: number;
   width: string;
+  /** Render the detail panel inside the wrapped row (false in scroll tracks). */
+  inlinePanel: boolean;
   isOpen: boolean;
   onToggle: () => void;
 }
 
-function VideoCard({ video, revealIndex: vi, width, isOpen, onToggle }: VideoCardProps) {
+function VideoCard({ video, revealIndex: vi, width, inlinePanel, isOpen, onToggle }: VideoCardProps) {
   const thumb = thumbSrc(video);
   const platform = video.youtubeId == null && video.externalUrl ? getPlatformLabel(video.externalUrl) : null;
   return (
@@ -428,6 +459,7 @@ function VideoCard({ video, revealIndex: vi, width, isOpen, onToggle }: VideoCar
         aria-expanded={isOpen}
         className="group"
         data-reveal
+        data-card
         style={{
           display: 'block',
           width,
@@ -509,7 +541,7 @@ function VideoCard({ video, revealIndex: vi, width, isOpen, onToggle }: VideoCar
         </div>
       </button>
 
-      {isOpen && <DetailPanel video={video} />}
+      {isOpen && inlinePanel && <DetailPanel video={video} />}
     </div>
   );
 }

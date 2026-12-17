@@ -232,6 +232,89 @@ body::before {
   display: none;
 }
 
+/* Horizontal card track (ScrollRow.tsx) — used when a row has > 4 cards */
+.scroll-row {
+  position: relative;
+}
+.scroll-row__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.scroll-row__hint {
+  font-family: var(--font-geist-mono, monospace);
+  font-size: var(--text-label, 0.625rem);
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+.scroll-row__controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.scroll-row__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--cream);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast, 150ms),
+    border-color var(--duration-fast, 150ms),
+    color var(--duration-fast, 150ms),
+    transform var(--duration-fast, 150ms);
+}
+.scroll-row__btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.scroll-row__btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.scroll-row__btn:focus-visible,
+.scroll-row__track:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+.scroll-row__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.scroll-row__track {
+  display: flex;
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  /* Room for the tilt/pop hover so it isn't clipped by the scroll box */
+  padding: 1.25rem 0.25rem;
+  margin: -1.25rem -0.25rem;
+  border-radius: 10px;
+}
+.scroll-row__track > * [data-card],
+.scroll-row__track > [data-card] {
+  scroll-snap-align: start;
+}
+/* Edge fade hints that more cards sit off-screen */
+.scroll-row[data-can-next='true'] .scroll-row__track {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 4rem), transparent);
+}
+.scroll-row[data-can-prev='true'] .scroll-row__track {
+  mask-image: linear-gradient(90deg, transparent, #000 4rem);
+}
+.scroll-row[data-can-prev='true'][data-can-next='true'] .scroll-row__track {
+  mask-image: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+}
+
 /* Card hover lift + violet glow */
 .slider-card {
   transition: transform 400ms var(--ease-out-expo), box-shadow 400ms var(--ease-out-expo);
