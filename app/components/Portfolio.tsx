@@ -18,7 +18,7 @@ interface PortfolioProps {
 export default function Portfolio({
   videos,
   name = '이정석',
-  email = 'gnv9709@gmail.com',
+  email = 'gnb9709@naver.com',
   photo,
 }: PortfolioProps) {
   const [headerSolid, setHeaderSolid] = useState(false);

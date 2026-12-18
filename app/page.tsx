@@ -6,7 +6,7 @@ export default function Home() {
     <Portfolio
       videos={videos}
       name="이정석"
-      email="gnv9709@gmail.com"
+      email="gnb9709@naver.com"
     />
   );
 }
